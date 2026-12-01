@@ -5,3 +5,4 @@ tempCodeRunnerFile.py
 __pycache__
 *.so
 .venv
+*.out
