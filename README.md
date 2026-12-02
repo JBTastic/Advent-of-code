@@ -21,6 +21,7 @@ In 2026, I'm challenging myself to use a different programming language for each
 | Day | Language |
 | --- | -------- |
 | 01  | C        |
+| 02  | Rust     |
 
 The solutions for each day are self-contained and can be run independently. Feel free to explore and adapt them for your own learning.
 
@@ -35,9 +36,11 @@ The solutions for each day are self-contained and can be run independently. Feel
 2026/
 └── Day01/
     ├── solution.c     # file extension depends on the language of the day
-    ├── example.txt
+    ├── example.txt    # not every day has one, see below
     └── input.txt      # not included, see below
 ```
+
+Some languages need extra project files, e.g. `Cargo.toml` and `Cargo.lock` for Rust.
 
 ## Running the Solutions
 
@@ -89,9 +92,25 @@ gcc solution.c -o solution.out
 
 Compiled binaries (`*.out`) are ignored by git.
 
+#### Rust
+
+Used on: Day 02
+
+Requires the Rust toolchain with `cargo` (install it via [rustup](https://rustup.rs/)). The solutions use the 2024 edition, so Rust 1.85 or newer is needed.
+
+```bash
+# Navigate to the desired day's directory
+cd 2026/Day02
+
+# Compile and run
+cargo run
+```
+
+`cargo` builds into the `target/` folder, which is ignored by git.
+
 ## Running the Example Instead of Your Input
 
-Each day folder contains an `example.txt` with the small example from the puzzle description. Running it is useful to check a solution against the expected result given in the puzzle text. You only have to change which file is passed to the parts. How exactly depends on the language:
+Most day folders contain an `example.txt` with the small example from the puzzle description. Running it is useful to check a solution against the expected result given in the puzzle text. You only have to change which file is passed to the parts. How exactly depends on the language:
 
 ### Python
 
@@ -126,4 +145,15 @@ int result2 = part2(inPtr);   // change to part2(exPtr)
 
 Recompile after the change (`gcc solution.c -o solution.out`) and run `./solution.out` again.
 
-Note: The C solutions currently open both files, so `input.txt` has to exist even if you only want to run the example.
+Note: The C solution currently opens both files, so `input.txt` has to exist even if you only want to run the example.
+
+### Rust
+
+The Rust solution doesn't use an `example.txt`. The examples from the puzzle description are written directly into `main()` and checked with `assert_eq!` against the expected results every time you run the solution:
+
+```rust
+let _example_data1 = vec!["obbvb", "roygbv", "vbgyor", "vvvvvv"];
+assert_eq!(part1(&_example_data1[0]), 16);
+```
+
+If one of these checks fails, the program stops with an error before printing the result for your input. To try your own example, add another `assert_eq!` line, or print the result directly, e.g. `println!("{}", part1("roygbv"));`.
