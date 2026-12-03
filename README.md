@@ -22,6 +22,7 @@ In 2026, I'm challenging myself to use a different programming language for each
 | --- | -------- |
 | 01  | C        |
 | 02  | Rust     |
+| 03  | JavaScript (Bun) |
 
 The solutions for each day are self-contained and can be run independently. Feel free to explore and adapt them for your own learning.
 
@@ -40,7 +41,7 @@ The solutions for each day are self-contained and can be run independently. Feel
     └── input.txt      # not included, see below
 ```
 
-Some languages need extra project files, e.g. `Cargo.toml` and `Cargo.lock` for Rust.
+Some days have extra files, e.g. `Cargo.toml` and `Cargo.lock` for Rust, or `examples.js` with the puzzle examples for JavaScript.
 
 ## Running the Solutions
 
@@ -108,6 +109,22 @@ cargo run
 
 `cargo` builds into the `target/` folder, which is ignored by git.
 
+#### JavaScript (Bun)
+
+Used on: Day 03
+
+Requires [Bun](https://bun.sh/). The solutions use Bun-specific APIs (e.g. `Bun.file`), so they don't run with plain Node.js.
+
+```bash
+# Navigate to the desired day's directory
+cd 2026/Day03
+
+# Run
+bun solution.js
+```
+
+There is no build step. If you use VS Code with the [Bun extension](https://marketplace.visualstudio.com/items?itemName=oven.bun-vscode), the launch configuration **"Bun: Debug current file"** in `.vscode/launch.json` runs and debugs the open file from its own folder.
+
 ## Running the Example Instead of Your Input
 
 Most day folders contain an `example.txt` with the small example from the puzzle description. Running it is useful to check a solution against the expected result given in the puzzle text. You only have to change which file is passed to the parts. How exactly depends on the language:
@@ -157,3 +174,13 @@ assert_eq!(part1(&_example_data1[0]), 16);
 ```
 
 If one of these checks fails, the program stops with an error before printing the result for your input. To try your own example, add another `assert_eq!` line, or print the result directly, e.g. `println!("{}", part1("roygbv"));`.
+
+### JavaScript (Bun)
+
+The examples are stored in `examples.js` next to the solution. `examples[0]` holds the examples for part 1, `examples[1]` the ones for part 2. `main()` in `solution.js` checks all of them with `assert.strictEqual` against the expected results before printing the results for your input:
+
+```js
+assert.strictEqual(part1(examples[0][0]), 1);
+```
+
+If one of these checks fails, the program stops with an `AssertionError`. To try your own example, add it to `examples.js` and add another `assert.strictEqual` line, or print the result directly, e.g. `console.log(part1(examples[0][0]));`.
