@@ -1,0 +1,14 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "bun",
+            "request": "launch",
+            "name": "Bun: Debug current file",
+            "program": "${file}",
+            "cwd": "${fileDirname}",
+            "stopOnEntry": false,
+            "watchMode": false
+        }
+    ]
+}
