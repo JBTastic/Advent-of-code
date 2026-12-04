@@ -18,6 +18,11 @@ fun main() {
 
     // Real input
     println("Part1: ${part1(input)}")
+
+    // Part 2
+    // Real input
+    val input2 = input.replace("\n", "")
+    println("Part2: ${part1(input2)}")
 }
 
 fun part1(content: String): Int {
