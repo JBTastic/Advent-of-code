@@ -23,6 +23,7 @@ In 2026, I'm challenging myself to use a different programming language for each
 | 01  | C        |
 | 02  | Rust     |
 | 03  | JavaScript (Bun) |
+| 04  | Kotlin   |
 
 The solutions for each day are self-contained and can be run independently. Feel free to explore and adapt them for your own learning.
 
@@ -125,6 +126,25 @@ bun solution.js
 
 There is no build step. If you use VS Code with the [Bun extension](https://marketplace.visualstudio.com/items?itemName=oven.bun-vscode), the launch configuration **"Bun: Debug current file"** in `.vscode/launch.json` runs and debugs the open file from its own folder.
 
+#### Kotlin
+
+Used on: Day 04
+
+Requires the Kotlin compiler `kotlinc` (e.g. via [SDKMAN!](https://sdkman.io/): `sdk install kotlin`) and a Java runtime (JDK 17 or newer).
+
+```bash
+# Navigate to the desired day's directory
+cd 2026/Day04
+
+# Compile into a runnable jar (includes the Kotlin runtime)
+kotlinc solution.kt -include-runtime -d solution.jar
+
+# Run (-ea enables the example checks, see below)
+java -ea -jar solution.jar
+```
+
+Compiling takes a few seconds. The `*.jar` files are ignored by git.
+
 ## Running the Example Instead of Your Input
 
 Most day folders contain an `example.txt` with the small example from the puzzle description. Running it is useful to check a solution against the expected result given in the puzzle text. You only have to change which file is passed to the parts. How exactly depends on the language:
@@ -184,3 +204,15 @@ assert.strictEqual(part1(examples[0][0]), 1);
 ```
 
 If one of these checks fails, the program stops with an `AssertionError`. To try your own example, add it to `examples.js` and add another `assert.strictEqual` line, or print the result directly, e.g. `console.log(part1(examples[0][0]));`.
+
+### Kotlin
+
+The Kotlin solutions read `example.txt` and check the results for the examples with `assert` before printing the results for your input:
+
+```kotlin
+val expected = listOf(3, 2, 5, 4, 1, 1)
+...
+assert(expectedSum == 16) { "Expected: 16, but got: $expectedSum" }
+```
+
+On the JVM, `assert` is **disabled by default**. The checks only run if you start the program with `java -ea -jar solution.jar`. Without `-ea`, a wrong result for the examples goes unnoticed. To run a part with the example instead of your input, change `part1(input)` to `part1(example)` in `main()` then compile and run it again.
