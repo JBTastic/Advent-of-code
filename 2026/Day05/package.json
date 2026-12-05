@@ -1,0 +1,12 @@
+{
+    "name": "day05",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "start": "tsc --noEmit && bun solution.ts"
+    },
+    "devDependencies": {
+        "@types/bun": "^1.4.5",
+        "typescript": "^7.0.2"
+    }
+}
