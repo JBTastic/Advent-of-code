@@ -11,6 +11,10 @@ async function main() {
     // Part 1
     assert.strictEqual(part1(example), 4268);
     console.log(`Part 1: ${part1(input)}`);
+
+    // Part 2
+    assert.strictEqual(part2(example), 35332647);
+    console.log(`Part 2: ${part2(input)}`);
 }
 
 type Operation = (current: number) => number;
@@ -37,6 +41,48 @@ function part1(input: string): number {
             }
         }
     }
+
+    // Sum all the unique results
+    return [...results].reduce((a, b) => a + b, 0);
+}
+
+function part2(input: string): number {
+    const buttons: string[] = input.split(" ");
+    const operations: Operation[] = []
+    
+    // Parse the input and make each to a function
+    for (const button of buttons) {
+        operations.push(parse(button));
+    }
+
+    // The unique numbers that can be generated
+    const results = new Set<number>();
+
+    // While searching, the numbers that have already been visited
+    const visited = new Set<number>();
+
+    // Define recursive search function to explore all possible numbers
+    function search(current: number) {
+        if (visited.has(current)) {
+            return;
+        }
+
+        visited.add(current);
+
+        for (const operation of operations) {
+            const result = operation(current);
+
+            if (result.toString().length > 4) {
+                continue;
+            }
+
+            results.add(result);
+            search(result);
+        }
+    }
+
+    // Start the search with the initial number 0
+    search(0);
 
     // Sum all the unique results
     return [...results].reduce((a, b) => a + b, 0);
