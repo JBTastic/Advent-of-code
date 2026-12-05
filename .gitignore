@@ -9,3 +9,4 @@ __pycache__
 CLAUDE.md
 target/
 *.jar
+node_modules/
