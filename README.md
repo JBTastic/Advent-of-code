@@ -24,6 +24,7 @@ In 2026, I'm challenging myself to use a different programming language for each
 | 02  | Rust     |
 | 03  | JavaScript (Bun) |
 | 04  | Kotlin   |
+| 05  | TypeScript (Bun) |
 
 The solutions for each day are self-contained and can be run independently. Feel free to explore and adapt them for your own learning.
 
@@ -42,7 +43,7 @@ The solutions for each day are self-contained and can be run independently. Feel
     └── input.txt      # not included, see below
 ```
 
-Some days have extra files, e.g. `Cargo.toml` and `Cargo.lock` for Rust, or `examples.js` with the puzzle examples for JavaScript.
+Some days have extra files, e.g. `Cargo.toml` and `Cargo.lock` for Rust, `examples.js` with the puzzle examples for JavaScript, or `package.json` and `tsconfig.json` for TypeScript.
 
 ## Running the Solutions
 
@@ -145,6 +146,25 @@ java -ea -jar solution.jar
 
 Compiling takes a few seconds. The `*.jar` files are ignored by git.
 
+#### TypeScript (Bun)
+
+Used on: Day 05
+
+Requires [Bun](https://bun.sh/). Like the JavaScript solutions, they use Bun-specific APIs (e.g. `Bun.file`). Each day is a small Bun project with its own `package.json` and `tsconfig.json`.
+
+```bash
+# Navigate to the desired day's directory
+cd 2026/Day05
+
+# Install the dependencies (TypeScript and the Bun types), only needed once
+bun install
+
+# Type-check and run
+bun run start
+```
+
+`bun run start` runs the `start` script from `package.json`, which first type-checks the code with `tsc --noEmit` and only runs the solution if there are no type errors. `bun solution.ts` would also work, but Bun doesn't check types on its own, it just strips them. The `node_modules/` folder is ignored by git.
+
 ## Running the Example Instead of Your Input
 
 Most day folders contain an `example.txt` with the small example from the puzzle description. Running it is useful to check a solution against the expected result given in the puzzle text. You only have to change which file is passed to the parts. How exactly depends on the language:
@@ -216,3 +236,14 @@ assert(expectedSum == 16) { "Expected: 16, but got: $expectedSum" }
 ```
 
 On the JVM, `assert` is **disabled by default**. The checks only run if you start the program with `java -ea -jar solution.jar`. Without `-ea`, a wrong result for the examples goes unnoticed. To run a part with the example instead of your input, change `part1(input)` to `part1(example)` in `main()` then compile and run it again.
+
+### TypeScript (Bun)
+
+`main()` in `solution.ts` reads `example.txt` and checks the results for the example with `assert.strictEqual` before printing the results for your input:
+
+```ts
+assert.strictEqual(part1(example), 4268);
+console.log(`Part 1: ${part1(input)}`);
+```
+
+If a check fails, the program stops with an `AssertionError`. To run a part with the example instead of your input, change `part1(input)` to `part1(example)` and run `bun run start` again.
