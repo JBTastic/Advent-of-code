@@ -25,6 +25,7 @@ In 2026, I'm challenging myself to use a different programming language for each
 | 03  | JavaScript (Bun) |
 | 04  | Kotlin   |
 | 05  | TypeScript (Bun) |
+| 06  | C#       |
 
 The solutions for each day are self-contained and can be run independently. Feel free to explore and adapt them for your own learning.
 
@@ -165,6 +166,22 @@ bun run start
 
 `bun run start` runs the `start` script from `package.json`, which first type-checks the code with `tsc --noEmit` and only runs the solution if there are no type errors. `bun solution.ts` would also work, but Bun doesn't check types on its own, it just strips them. The `node_modules/` folder is ignored by git.
 
+#### C#
+
+Used on: Day 06
+
+Requires the [.NET SDK](https://dotnet.microsoft.com/download) 10 or newer. The solutions are single files without a project file (`.csproj`), and running a single `.cs` file directly with `dotnet run` is only supported since .NET 10.
+
+```bash
+# Navigate to the desired day's directory
+cd 2026/Day06
+
+# Compile and run
+dotnet run solution.cs
+```
+
+The first run takes a few seconds because the file is compiled first. The build output is stored outside of the repository, so there is nothing to ignore in the day's folder.
+
 ## Running the Example Instead of Your Input
 
 Most day folders contain an `example.txt` with the small example from the puzzle description. Running it is useful to check a solution against the expected result given in the puzzle text. You only have to change which file is passed to the parts. How exactly depends on the language:
@@ -247,3 +264,18 @@ console.log(`Part 1: ${part1(input)}`);
 ```
 
 If a check fails, the program stops with an `AssertionError`. To run a part with the example instead of your input, change `part1(input)` to `part1(example)` and run `bun run start` again.
+
+### C#
+
+`main()` in `solution.cs` reads `example.txt` and checks the results for the example with `Debug.Assert` before printing the results for your input:
+
+```csharp
+int result = part1(example);
+const int expected = 6;
+Debug.Assert(result == expected, $"Expected {expected}, got {result}");
+Console.WriteLine($"Part 1: {part1(input)}");
+```
+
+`Debug.Assert` only runs in a Debug build. `dotnet run` builds in Debug by default, so the checks are active. With `dotnet run -c Release solution.cs` they are skipped. If a check fails, the program stops with `Assertion failed.` and the message. To run a part with the example instead of your input, change `part1(input)` to `part1(example)` and run `dotnet run solution.cs` again.
+
+Some parts get extra arguments besides the input. On Day 06, `part2` also takes the target light and three given coordinates, which are different for the example (see the `Debug.Assert` call for part 2 in `main()`), so change those as well.
