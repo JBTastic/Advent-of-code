@@ -4,6 +4,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.io.IOException;
 import java.util.Map;
+import org.apache.commons.math3.linear.Array2DRowRealMatrix;
+import org.apache.commons.math3.linear.RealMatrix;
+import org.apache.commons.math3.linear.SingularValueDecomposition;
 
 void main() {
     String example = "";
@@ -20,6 +23,11 @@ void main() {
     Point expected = new Point(10185, 13797);
     assert actual.equals(expected) : "Part 1 failed: Expected " + expected + ", got " + actual;
     System.out.println("Part 1: " + part1(input, "SHOVEL"));
+
+    // Part 2
+    actual = part2(example, "SHOVEL");
+    assert actual.equals(expected) : "Part 2 failed: Expected " + expected + ", got " + actual;
+    System.out.println("Part 2: " + part2(input, "X"));
 }
 
 Point part1(String input, String start) {
@@ -49,6 +57,58 @@ Point part1(String input, String start) {
     Point result = resolve(start, map);
 
     return result;
+}
+
+Point part2(String input, String target) {
+    List<String> lines = input.lines().toList();
+    Map<String, Integer> index = new HashMap<>();
+
+    // Give every name a column number
+    // The matrix will have a row for each line of input and a column for each name
+    // So a name that has multiple definitions will have multiple rows
+    for (String line : lines) {
+        String[] parts = line.strip().split("\\s+");
+        index.putIfAbsent(parts[0], index.size());
+        if (parts[2].equals("between")) {
+            index.putIfAbsent(parts[3], index.size());
+            index.putIfAbsent(parts[5], index.size());
+        } else if (!parts[2].equals("at")) {
+            index.putIfAbsent(parts[4], index.size());
+        }
+    }
+
+    // Initialize a matrix A and a vector b (technically also a matrix)
+    RealMatrix A = new Array2DRowRealMatrix(lines.size(), index.size());
+    RealMatrix b = new Array2DRowRealMatrix(lines.size(), 2); // column 0 = x, column 1 = y
+
+    // Fill the matrix A and vector b based on the input lines
+    for (int lineIndex = 0; lineIndex < lines.size(); lineIndex++) {
+        String[] parts = lines.get(lineIndex).strip().split("\\s+");
+        int name = index.get(parts[0]);
+        if (parts[2].equals("at")) { // P = c
+            String[] coordinate = parts[3].split(",");
+            A.addToEntry(lineIndex, name, 1);
+            b.setEntry(lineIndex, 0, Integer.parseInt(coordinate[0]));
+            b.setEntry(lineIndex, 1, Integer.parseInt(coordinate[1]));
+        } else if (parts[2].equals("between")) { // 2P - A - B = 0
+            A.addToEntry(lineIndex, name, 2);
+            A.addToEntry(lineIndex, index.get(parts[3]), -1);
+            A.addToEntry(lineIndex, index.get(parts[5]), -1);
+        } else { // P - Q = v
+            String[] vector = parts[2].split(",");
+            A.addToEntry(lineIndex, name, 1);
+            A.addToEntry(lineIndex, index.get(parts[4]), -1);
+            b.setEntry(lineIndex, 0, Integer.parseInt(vector[0]));
+            b.setEntry(lineIndex, 1, Integer.parseInt(vector[1]));
+        }
+    }
+
+    // Solve the whole system of equations using the library
+    RealMatrix solution = new SingularValueDecomposition(A).getSolver().solve(b);
+
+    int targetIndex = index.get(target);
+    return new Point((int) Math.round(solution.getEntry(targetIndex, 0)),
+            (int) Math.round(solution.getEntry(targetIndex, 1)));
 }
 
 Point resolve(String name, Map<String, Data> map) {

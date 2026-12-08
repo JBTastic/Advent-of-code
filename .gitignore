@@ -10,3 +10,6 @@ CLAUDE.md
 target/
 *.jar
 node_modules/
+.gradle/
+build/
+bin/
