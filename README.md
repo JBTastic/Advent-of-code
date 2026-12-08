@@ -6,7 +6,7 @@
 
 This repository contains my personal solutions to the Advent of Code puzzles. The goal is to share my approach and thought process, not necessarily to provide the most efficient or optimal solutions. These solutions are primarily for educational purposes and for others to compare different methods of solving the puzzles.
 
-I don't solve the puzzles with an AI agent. The ideas and the code are my own work. Sometimes I ask an LLM chatbot for help with a specific question, for example about a language feature or an algorithm, but not to write the solutions for me.
+I don't solve the puzzles with an AI agent. The ideas and the code are mostly my own work. Sometimes I ask an LLM chatbot for help with a specific question, for example about a language feature or an algorithm, but not to write the solutions for me.
 
 ## Languages & Tools
 
@@ -26,6 +26,7 @@ In 2026, I'm challenging myself to use a different programming language for each
 | 04  | Kotlin   |
 | 05  | TypeScript (Bun) |
 | 06  | C#       |
+| 07  | Java     |
 
 The solutions for each day are self-contained and can be run independently. Feel free to explore and adapt them for your own learning.
 
@@ -44,7 +45,7 @@ The solutions for each day are self-contained and can be run independently. Feel
     └── input.txt      # not included, see below
 ```
 
-Some days have extra files, e.g. `Cargo.toml` and `Cargo.lock` for Rust, `examples.js` with the puzzle examples for JavaScript, or `package.json` and `tsconfig.json` for TypeScript.
+Some days have extra files, e.g. `Cargo.toml` and `Cargo.lock` for Rust, `examples.js` with the puzzle examples for JavaScript, `package.json` and `tsconfig.json` for TypeScript, or `build.gradle.kts` and `settings.gradle.kts` for Java.
 
 ## Running the Solutions
 
@@ -100,7 +101,7 @@ Compiled binaries (`*.out`) are ignored by git.
 
 Used on: Day 02
 
-Requires the Rust toolchain with `cargo` (install it via [rustup](https://rustup.rs/)). The solutions use the 2024 edition, so Rust 1.85 or newer is needed.
+Requires the Rust toolchain with `cargo` (install it via [rustup](https://rustup.rs/)). The solution uses the 2024 edition, so Rust 1.85 or newer is needed.
 
 ```bash
 # Navigate to the desired day's directory
@@ -116,7 +117,7 @@ cargo run
 
 Used on: Day 03
 
-Requires [Bun](https://bun.sh/). The solutions use Bun-specific APIs (e.g. `Bun.file`), so they don't run with plain Node.js.
+Requires [Bun](https://bun.sh/). The solution uses Bun-specific APIs (e.g. `Bun.file`), so it doesn't run with plain Node.js.
 
 ```bash
 # Navigate to the desired day's directory
@@ -132,7 +133,7 @@ There is no build step. If you use VS Code with the [Bun extension](https://mark
 
 Used on: Day 04
 
-Requires the Kotlin compiler `kotlinc` (e.g. via [SDKMAN!](https://sdkman.io/): `sdk install kotlin`) and a Java runtime (JDK 17 or newer).
+Requires the Kotlin compiler `kotlinc` (e.g. via [SDKMAN!](https://sdkman.io/): `sdk install kotlin`) and a Java runtime ([JDK](https://adoptium.net/) 17 or newer).
 
 ```bash
 # Navigate to the desired day's directory
@@ -151,7 +152,7 @@ Compiling takes a few seconds. The `*.jar` files are ignored by git.
 
 Used on: Day 05
 
-Requires [Bun](https://bun.sh/). Like the JavaScript solutions, they use Bun-specific APIs (e.g. `Bun.file`). Each day is a small Bun project with its own `package.json` and `tsconfig.json`.
+Requires [Bun](https://bun.sh/). Like the JavaScript solution, it uses Bun-specific APIs (e.g. `Bun.file`). Day 05 is a small Bun project with its own `package.json` and `tsconfig.json`.
 
 ```bash
 # Navigate to the desired day's directory
@@ -170,7 +171,7 @@ bun run start
 
 Used on: Day 06
 
-Requires the [.NET SDK](https://dotnet.microsoft.com/download) 10 or newer. The solutions are single files without a project file (`.csproj`), and running a single `.cs` file directly with `dotnet run` is only supported since .NET 10.
+Requires the [.NET SDK](https://dotnet.microsoft.com/download) 10 or newer. The solution is a single file without a project file (`.csproj`), and running a single `.cs` file directly with `dotnet run` is only supported since .NET 10.
 
 ```bash
 # Navigate to the desired day's directory
@@ -182,9 +183,25 @@ dotnet run solution.cs
 
 The first run takes a few seconds because the file is compiled first. The build output is stored outside of the repository, so there is nothing to ignore in the day's folder.
 
+#### Java
+
+Used on: Day 07
+
+Requires a [JDK](https://adoptium.net/) 25 and [Gradle](https://gradle.org/) 9.1 or newer. Day 07 is a small Gradle project with its own `build.gradle.kts`. The solution is a single `solution.java` with a top-level `void main()` and no class around it, which is only a final language feature since Java 25. Gradle uses an installed JDK 25 automatically (configured as a toolchain in `build.gradle.kts` and in `gradle/gradle-daemon-jvm.properties`), so your default `java` can be an older version, as long as it is at least Java 17 (needed to start Gradle 9). Gradle itself then runs on Java 25, which is only supported since Gradle 9.1. It doesn't download a JDK on its own.
+
+```bash
+# Navigate to the desired day's directory
+cd 2026/Day07
+
+# Compile and run
+gradle run --configuration-cache
+```
+
+On the first run, Gradle downloads the dependencies (Day 07 uses [Apache Commons Math](https://commons.apache.org/proper/commons-math/) to solve a system of linear equations), which takes a moment. `--configuration-cache` lets Gradle reuse the result of evaluating the build script on later runs. The `build/` and `.gradle/` folders are ignored by git.
+
 ## Running the Example Instead of Your Input
 
-Most day folders contain an `example.txt` with the small example from the puzzle description. Running it is useful to check a solution against the expected result given in the puzzle text. You only have to change which file is passed to the parts. How exactly depends on the language:
+Most day folders contain an `example.txt` with the small example from the puzzle description. Running it is useful to check a solution against the expected result given in the puzzle text. Usually you only have to change which data is passed to the parts, but some days don't have an `example.txt` or need extra arguments that are different for the example. How exactly it works depends on the language and the day:
 
 ### Python
 
@@ -244,7 +261,7 @@ If one of these checks fails, the program stops with an `AssertionError`. To try
 
 ### Kotlin
 
-The Kotlin solutions read `example.txt` and check the results for the examples with `assert` before printing the results for your input:
+The Kotlin solution reads `example.txt` and checks the results for the examples with `assert` before printing the results for your input:
 
 ```kotlin
 val expected = listOf(3, 2, 5, 4, 1, 1)
@@ -252,7 +269,9 @@ val expected = listOf(3, 2, 5, 4, 1, 1)
 assert(expectedSum == 16) { "Expected: 16, but got: $expectedSum" }
 ```
 
-On the JVM, `assert` is **disabled by default**. The checks only run if you start the program with `java -ea -jar solution.jar`. Without `-ea`, a wrong result for the examples goes unnoticed. To run a part with the example instead of your input, change `part1(input)` to `part1(example)` in `main()` then compile and run it again.
+On the JVM, `assert` is **disabled by default**. The checks only run if you start the program with `java -ea -jar solution.jar`. Without `-ea`, a wrong result for the examples goes unnoticed. To run part 1 with the example instead of your input, change `part1(input)` to `part1(example)` in `main()`, then compile and run it again.
+
+On Day 04, part 2 reuses `part1` with the input joined into a single line (`val input2 = input.replace("\n", "")`). There is no check for the example in part 2. To run part 2 with the example, change `input.replace(...)` to `example.replace(...)` in that line.
 
 ### TypeScript (Bun)
 
@@ -279,3 +298,18 @@ Console.WriteLine($"Part 1: {part1(input)}");
 `Debug.Assert` only runs in a Debug build. `dotnet run` builds in Debug by default, so the checks are active. With `dotnet run -c Release solution.cs` they are skipped. If a check fails, the program stops with `Assertion failed.` and the message. To run a part with the example instead of your input, change `part1(input)` to `part1(example)` and run `dotnet run solution.cs` again.
 
 Some parts get extra arguments besides the input. On Day 06, `part2` also takes the target light and three given coordinates, which are different for the example (see the `Debug.Assert` call for part 2 in `main()`), so change those as well.
+
+### Java
+
+`main()` in `solution.java` reads `example.txt` and checks the results for the example with `assert` before printing the results for your input:
+
+```java
+Point actual = part1(example, "SHOVEL");
+Point expected = new Point(10185, 13797);
+assert actual.equals(expected) : "Part 1 failed: Expected " + expected + ", got " + actual;
+System.out.println("Part 1: " + part1(input, "SHOVEL"));
+```
+
+Like with Kotlin, `assert` is disabled on the JVM by default. `build.gradle.kts` enables it with `-ea` (`applicationDefaultJvmArgs`), so `gradle run` always runs the checks. If a check fails, the program stops with an `AssertionError`. To run a part with the example instead of your input, change `part1(input, "SHOVEL")` to `part1(example, "SHOVEL")` and run `gradle run --configuration-cache` again.
+
+On Day 07, the second argument is the name of the point to find. The example doesn't contain the `X` from part 2, so `part2` is checked with `"SHOVEL"` on the example instead. If you run `part2` with the example, use `"SHOVEL"` there as well.
